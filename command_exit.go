@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func commandExit(c *config, area string) error {
+func commandExit(c *config, area ...string) error {
 	fmt.Print("Closing the Pokedex... Goodbye!\n")
 	os.Exit(0)
 	return nil

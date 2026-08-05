@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandMap(c *config, area string) error {
+func commandMap(c *config, area ...string) error {
 	res, err := c.Client.ListLocationAreas(c.Next)
 	if err != nil {
 		return err
@@ -24,7 +24,7 @@ func commandMap(c *config, area string) error {
 	}
 	return nil
 }
-func commandMapb(c *config, area string) error {
+func commandMapb(c *config, area ...string) error {
 	if c.Previous == "" {
 		fmt.Print("you're on the first page\n")
 		return nil

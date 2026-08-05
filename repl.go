@@ -18,7 +18,7 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(c *config, area string) error
+	callback    func(c *config, area ...string) error
 }
 
 func startRepl(c *config) {

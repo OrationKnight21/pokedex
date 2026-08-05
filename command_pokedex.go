@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-func commandPokedex(c *config, name string) (e error) {
+func commandPokedex(c *config, name ...string) (e error) {
 	if len(c.caughtPokemon) == 0 {
 		return errors.New("There are no pokemons registered\n")
 	}

@@ -4,8 +4,9 @@ import (
 	"fmt"
 )
 
-func commandExplore(c *config, location string) error {
-	url := "https://pokeapi.co/api/v2/location-area/" + location
+func commandExplore(c *config, location ...string) error {
+	name := location[0]
+	url := "https://pokeapi.co/api/v2/location-area/" + name
 	res, err := c.Client.GetLocationAreas(url)
 	if err != nil {
 		return err

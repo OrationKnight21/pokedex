@@ -5,9 +5,10 @@ import (
 	"math/rand"
 )
 
-func commandCatch(c *config, pokemonName string) error {
+func commandCatch(c *config, pokemonName ...string) error {
 	fmt.Printf("Throwing a Pokeball at %s...\n", pokemonName)
-	url := "https://pokeapi.co/api/v2/pokemon/" + pokemonName
+	name := pokemonName[0]
+	url := "https://pokeapi.co/api/v2/pokemon/" + name
 	res, err := c.Client.CatchPokemon(url)
 	if err != nil {
 		return err
